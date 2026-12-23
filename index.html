@@ -4,15 +4,32 @@
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
     <style>
-        /* dark winter background */
-        body { background: #0b1630; color: white; text-align: center; font-family: monospace; }
+        /* space background that fills the window */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0b1630 url("background.png") center / cover no-repeat fixed;
+        }
+        /* controls in the top right */
+        #controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-family: monospace;
+        }
         /* center the visualizer */
-        canvas { display: block; margin: 30px auto; max-width: 100%; }
+        canvas { display: block; margin: 0 auto; padding-top: 25vh; max-width: 100%; }
     </style>
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
+    <div id="controls">
+        <input type="file" id="file" accept="audio/*">
+        <audio id="audio" controls></audio>
+    </div>
     <canvas id="canvas" width="800" height="300"></canvas>
 
     <script>
@@ -69,7 +86,7 @@
                 // icy blue in the middle, purple/pink at the edges, louder = brighter
                 ctx.fillStyle = `hsl(${190 + i * 2}, 85%, ${40 + data[i] / 8}%)`;
 
-                const y = canvas.height - height;
+                const y = (canvas.height - height) / 2; // grow up and down
                 ctx.fillRect(middle + i * barWidth, y, barWidth - 1, height); // right side
                 ctx.fillRect(middle - (i + 1) * barWidth, y, barWidth - 1, height); // left side
             }
